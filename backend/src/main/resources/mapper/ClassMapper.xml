@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.scsa.ep.mapper.ClassMapper">
+    <resultMap id="ClassResult" type="com.scsa.ep.vo.ClassVo">
+        <id column="id" property="id" />
+        <result column="name" property="name" />
+        <result column="description" property="description" />
+    </resultMap>
+
+    <select id="findAll" resultMap="ClassResult">
+        SELECT id, name, description
+        FROM classes
+    </select>
+
+    <select id="findById" resultMap="ClassResult">
+        SELECT id, name, description
+        FROM classes
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.scsa.ep.vo.ClassVo">
+        INSERT INTO classes (id, name, description)
+        VALUES (#{classEntity.id}, #{classEntity.name}, #{classEntity.description})
+    </insert>
+
+    <update id="update" parameterType="com.scsa.ep.vo.ClassVo">
+        UPDATE classes
+        SET name = #{classEntity.name},
+            description = #{classEntity.description}
+        WHERE id = #{classEntity.id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM classes
+        WHERE id = #{id}
+    </delete>
+</mapper>
